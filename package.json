@@ -1,0 +1,9 @@
+{
+  "name": "knowvia-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KNOWVIA AI - Local PDF RAG Assistant (starts FastAPI backend and Next.js frontend together)",
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\start.ps1"
+  }
+}

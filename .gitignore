@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Local runtime storage (PDFs, SQLite DB, FAISS indexes)
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/indexes/*
+!storage/indexes/.gitkeep
+storage/*.db
+storage/*.db-shm
+storage/*.db-wal
+storage/.auth_secret
+storage/**/*.tmp
+*.index
+*.faiss
+
+# Model caches
+models/
+.cache/
+huggingface/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
