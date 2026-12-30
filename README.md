@@ -137,7 +137,8 @@ KNOWVIA AI/
 ### 1. Clone / Open Project Directory
 
 ```powershell
-cd "c:\Users\Kamali\OneDrive\Desktop\KNOWVIA AI"
+git clone <repository-url>
+cd knowviaAI
 ```
 
 ### 2. Backend Setup (Python Dependencies)
@@ -207,12 +208,14 @@ Key environment variables:
 | `MAX_FILE_SIZE_MB` | `25` | Maximum upload size per PDF file in MB |
 | `CHUNK_SIZE_TOKENS` | `500` | Approximate target chunk size in tokens |
 | `CHUNK_OVERLAP_TOKENS` | `80` | Approximate overlap between consecutive chunks |
-| `TOP_K_RESULTS` | `5` | Number of relevant chunks retrieved per query |
+| `TOP_K_RESULTS` | `3` | Number of relevant chunks retrieved per query |
 | `MIN_RELEVANCE_SCORE` | `0.25` | Minimum cosine similarity score to treat context as relevant |
+| `AUTH_SECRET` | *(auto-generated)* | Secret used for HMAC password-uniqueness fingerprints (set explicitly in production) |
+| `SESSION_TTL_HOURS` | `168` | Profile session expiry duration in hours |
 | `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Local Sentence Transformers model name |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Local Ollama API base URL |
 | `OLLAMA_MODEL` | `llama3.2` | Ollama model used for answer generation |
-| `OLLAMA_TIMEOUT_SECONDS` | `120` | Request timeout for Ollama generation |
+| `OLLAMA_TIMEOUT_SECONDS` | `240` | Request timeout for Ollama generation |
 | `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Allowed frontend origins |
 | `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Backend URL used by the Next.js frontend |
 
@@ -225,7 +228,7 @@ Key environment variables:
 Run **both** the FastAPI backend (`:8000`) and Next.js frontend (`:3000`) together in one PowerShell terminal from the project root:
 
 ```powershell
-cd "c:\Users\Kamali\OneDrive\Desktop\KNOWVIA AI"
+cd knowviaAI
 npm run dev
 ```
 
@@ -292,7 +295,7 @@ npm run dev
 - **PDF Only**: Only `.pdf` documents are supported (no DOCX, TXT, CSV, or images).
 - **No OCR for Scanned PDFs**: Scanned image-based PDFs are detected and flagged with clear warnings/errors, but text is not OCR-extracted.
 - **English Text Focus**: Optimized for English text-based PDFs using `all-MiniLM-L6-v2`.
-- **Single-User Local Workspace**: No authentication, multi-user isolation, or cloud deployment features.
-- **Workspace Page Limit**: Capped at 100 total PDF pages by default (configurable via `MAX_TOTAL_PAGES`).
-- **Chat Persistence**: Conversation history is kept in browser `sessionStorage` and cleared on demand or when the browser tab closes.
+- **Unique Password Policy**: Enforcing globally unique passwords allows determining whether a chosen password is already in use; for strict production security, prefer email + unique username authentication instead.
+- **Workspace Page Limit**: Capped at 100 total PDF pages per profile by default (configurable via `MAX_TOTAL_PAGES`).
+- **Chat Persistence**: Conversation history is kept in browser `localStorage` scoped per profile ID (not stored in SQLite).
 - **Token Estimation**: Chunk sizing uses a fast word-to-token approximation (`~1.3 tokens/word`) instead of downloading an external tokenizer vocabulary.
